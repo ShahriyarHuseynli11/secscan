@@ -1,0 +1,16 @@
+rules:
+  - id: taint.javascript.eval-injection
+    mode: taint
+    languages: [javascript]
+    severity: ERROR
+    message: "User-controlled input flows into eval()."
+    pattern-sources:
+      - pattern: req.query.$X
+    pattern-sinks:
+      - pattern: eval(...)
+    metadata:
+      cwe: ["CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"]
+      owasp: ["A03:2021 - Injection"]
+      confidence: HIGH
+      impact: HIGH
+      likelihood: HIGH

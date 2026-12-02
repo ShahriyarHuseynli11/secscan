@@ -1,0 +1,32 @@
+rules:
+  - id: local.python.subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: "subprocess call with shell=True and a non-literal command allows OS command injection."
+    pattern: subprocess.check_output(..., shell=True)
+    metadata:
+      cwe: ["CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"]
+      owasp: ["A03:2021 - Injection", "A01:2017 - Injection"]
+      confidence: HIGH
+      impact: HIGH
+      likelihood: HIGH
+      references: ["https://owasp.org/Top10/A03_2021-Injection/"]
+  - id: local.javascript.eval-injection
+    languages: [javascript]
+    severity: WARNING
+    message: "eval() on user-controlled data allows code injection."
+    pattern: eval(...)
+    metadata:
+      cwe: "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+      owasp: ["A01:2017 - Injection"]
+      confidence: MEDIUM
+      impact: MEDIUM
+      likelihood: MEDIUM
+  - id: local.javascript.open-redirect
+    languages: [javascript]
+    severity: INFO
+    message: "Redirecting to a user-supplied URL."
+    pattern: $RES.redirect(...)
+    fix: "$RES.redirect(safeUrl)"
+    metadata:
+      cwe: ["CWE-601: URL Redirection to Untrusted Site ('Open Redirect')"]

@@ -1,0 +1,23 @@
+# SecScan runtime dependencies (installed by the Dockerfile and for local development)
+
+# --- Web framework ---
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.29
+pydantic>=2.6
+pydantic-settings>=2.2
+slowapi>=0.1.9
+
+# --- Database ---
+SQLAlchemy>=2.0
+
+# --- Analyzers: run as subprocesses against cloned code; scanned code is never imported or executed ---
+bandit>=1.7.8
+# Tested with 1.79 (the version the recorded fixtures come from; it supports --dataflow-traces). An open-ended
+# '>=' makes pip backtrack through dozens of newer releases, so the range is capped.
+semgrep>=1.70,<1.80
+
+# --- HTTP client for the OSV.dev API ---
+httpx>=0.27
+
+# --- PDF reports ---
+reportlab>=4.1

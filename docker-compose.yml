@@ -1,0 +1,34 @@
+# docker compose up --build   ->   http://localhost:8000  (UI)   http://localhost:8000/docs  (API docs)
+services:
+  secscan:
+    build: .
+    image: secscan:latest
+    ports:
+      # Bound to localhost by default; put behind an HTTPS reverse proxy before exposing on a network.
+      - "127.0.0.1:8000:8000"
+    environment:
+      SECSCAN_CLONE_TIMEOUT_SECONDS: "120"
+      SECSCAN_CLONE_MAX_BYTES: "209715200"        # 200 MB
+      SECSCAN_RATE_LIMIT_SCAN: "5/minute"
+      SECSCAN_AUTH_MODE: "on"                     # login required; create the first user (see README) before use
+      # SECSCAN_COOKIE_SECURE: "true"             # set when served over HTTPS
+      SECSCAN_MAX_CONCURRENT_SCANS: "2"
+      # Behind a reverse proxy? Uncomment and list ONLY the proxy's address:
+      # FORWARDED_ALLOW_IPS: "172.18.0.1"
+    volumes:
+      - secscan-data:/data
+    restart: unless-stopped
+
+    # --- Hardening: the container clones and parses untrusted repositories ---
+    read_only: true                    # immutable root filesystem
+    tmpfs:
+      - /tmp:size=1g,mode=1777,nosuid,nodev   # clones and tool scratch space live here and vanish on restart
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: 5g                      # headroom for 2 concurrent Semgrep runs (2 GB max each) + RAM-backed /tmp
+    cpus: 2
+
+volumes:
+  secscan-data:

@@ -1,0 +1,1 @@
+{"id": "GHSA-xxxx-yyyy-zzzz", "summary": "Unpatched issue", "affected": [{"package": {"ecosystem": "npm", "name": "left-pad"}, "ranges": [{"type": "SEMVER", "events": [{"introduced": "0"}]}]}]}

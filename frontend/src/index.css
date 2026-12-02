@@ -1,0 +1,47 @@
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply bg-ink-900 font-sans text-paper antialiased;
+    background-image:
+      radial-gradient(1100px 520px at 12% -8%, rgba(200, 255, 77, 0.07), transparent 60%),
+      radial-gradient(900px 480px at 100% 0%, rgba(77, 163, 255, 0.06), transparent 55%),
+      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: auto, auto, 44px 44px, 44px 44px;
+    background-attachment: fixed;
+  }
+  ::selection { background: rgba(200, 255, 77, 0.28); }
+  :focus-visible { outline: 2px solid #c8ff4d; outline-offset: 2px; border-radius: 4px; }
+  * { scrollbar-width: thin; scrollbar-color: #333b49 transparent; }
+  a { @apply transition-colors; }
+}
+
+@layer components {
+  .panel { @apply rounded-xl border border-ink-600 bg-ink-850/80 backdrop-blur-sm; }
+  .label { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-faint; }
+  .num { font-variant-numeric: tabular-nums; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink-500 bg-ink-800 px-3.5 py-2
+           text-sm font-medium text-paper transition hover:border-mute hover:bg-ink-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply border-acid bg-acid text-ink-950 hover:border-acid-dim hover:bg-acid-dim; }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-ink-500 px-2 py-1 font-mono text-[11px]
+           uppercase tracking-wider text-mute transition hover:border-mute hover:text-paper;
+  }
+  .input {
+    @apply w-full rounded-lg border border-ink-500 bg-ink-900 px-3 py-2 text-sm text-paper placeholder:text-faint
+           focus:border-acid focus:outline-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

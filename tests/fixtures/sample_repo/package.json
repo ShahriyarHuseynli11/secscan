@@ -1,0 +1,11 @@
+{
+  "name": "sample",
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "4.16.0",
+    "lodash": "^4.17.15"
+  },
+  "devDependencies": {
+    "mocha": "~5.2.0"
+  }
+}
